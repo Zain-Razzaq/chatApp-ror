@@ -18,3 +18,12 @@ dropdown.addEventListener("click", (e) => {
     dropdownMenu.classList.toggle("show");
   }
 });
+
+const chatContainer = document.querySelector(".chat-box");
+if (chatContainer) {
+  chatContainer.scrollTop = chatContainer.scrollHeight; // Scroll to the bottom on load
+}
+
+import "channels"
+
+

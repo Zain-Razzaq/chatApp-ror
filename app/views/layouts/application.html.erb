@@ -22,7 +22,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body data-current-user-id="<%= current_user.id if current_user %>">
     <%= render "layouts/navbar" %>
     <div class="container">
       <% if flash[:notice] %>

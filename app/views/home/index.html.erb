@@ -10,28 +10,14 @@
     <div class="chat-container">
       <!-- Chat Section -->
       <div class="chat-section">
-        <div class="chat-box">
-          <% messages = [
-            { sender: "Alice", text: "Hello!" },
-            { sender: "Zain", text: "Hi Alice!" },
-            { sender: "Alice", text: "How are you?" },
-            { sender: "Bob", text: "I'm good, thanks!" }
-          ] %>
-
-          <% current_user = "Bob" %>
-
-          <% messages.each do |msg| %>
-            <div class="message <%= 'own-message' if msg[:sender] == current_user %>">
-              <span class="sender"><%= msg[:sender] %></span>
-              <p class="text"><%= msg[:text] %></p>
-            </div>
-          <% end %>
+        <div class="chat-box" id='chat-box'>
+          <%= render @messages %>
         </div>
 
         <!-- Message Input -->
         <div class="message-input">
-          <%= form_with url: "#", method: :post, local: true do |form| %>
-            <%= form.text_field :message, placeholder: "Type your message...", class: "input-field" %>
+          <%= form_with url: messages_path, method: :post, local: true, scope: :message, remote: true do |form| %>
+            <%= form.text_field :content, placeholder: "Type your message...", class: "input-field" %>
             <%= form.submit "Send", class: "send-btn" %>
           <% end %>
         </div>
