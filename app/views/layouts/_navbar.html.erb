@@ -1,0 +1,26 @@
+<nav class="navbar">
+    <div class="navbar-left">
+      <div class="logo">ChatApp</div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li class="dropdown">
+          <a href="#">Features ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Group Chat</a></li>
+            <li><a href="#">Voice Chat</a></li>
+            <li><a href="#">Private Messaging</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+    <div class="navbar-right">
+      <% if user_logged_in? %>
+        <span class="welcome-message">Welcome, <%= current_user.username %>!</span>
+        <%= button_to "Logout", logout_path, method: :delete, class: "send-btn" %>
+      <% else %>
+        <%= button_to "Sign Up/Login", login_path, class: "auth-btn", method: :get, form_class: "auth-form" %>
+      <% end %>
+    </div>
+  </nav>

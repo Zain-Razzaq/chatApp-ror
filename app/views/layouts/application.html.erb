@@ -23,6 +23,19 @@
   </head>
 
   <body>
+    <%= render "layouts/navbar" %>
+    <div class="container">
+      <% if flash[:notice] %>
+        <div class="alert alert-notice">
+          <%= flash[:notice] %>
+        </div>
+      <% end %>
+      <% if flash[:alert] %>
+        <div class="alert alert-alert">
+          <%= flash[:alert] %>
+        </div>
+      <% end %>
+    </div>
     <%= yield %>
   </body>
 </html>
