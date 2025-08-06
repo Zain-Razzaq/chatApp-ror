@@ -16,9 +16,9 @@
 
         <!-- Message Input -->
         <div class="message-input">
-          <%= form_with url: messages_path, method: :post, local: true, scope: :message, remote: true do |form| %>
+          <%= form_for @message, html: { class: "message-form" , id: "message-form", role: "form"}, url: messages_path do |form| %>
             <%= form.text_field :content, placeholder: "Type your message...", class: "input-field" %>
-            <%= form.submit "Send", class: "send-btn" %>
+            <%= form.submit "Send", class: "send-btn", id: "message-btn" %>
           <% end %>
         </div>
       </div>
@@ -27,7 +27,7 @@
       <aside class="user-sidebar">
         <h3>Active Users</h3>
         <ul>
-          <% ["Alice", "Bob", "Charlie", "Diana"].each do |user| %>
+          <% ["Zain", "Zain2"].each do |user| %>
             <li><%= user %></li>
           <% end %>
         </ul>

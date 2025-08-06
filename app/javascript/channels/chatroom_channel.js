@@ -29,9 +29,3 @@ consumer.subscriptions.create("ChatroomChannel", {
     chatContainer.scrollTop = chatContainer.scrollHeight;
   }
 });
-
-
-{/* <div class="message <%= 'own-message' if message.user.email == current_user.email %>">
-  <span class="sender"><%= message.user.username %></span>
-  <p class="text"><%= message.content %></p>
-</div> */}

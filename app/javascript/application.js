@@ -24,6 +24,19 @@ if (chatContainer) {
   chatContainer.scrollTop = chatContainer.scrollHeight; // Scroll to the bottom on load
 }
 
+const messageBody = document.getElementById("message_content");
+const messageForm = document.getElementById("message-form");
+
+if (messageForm && messageBody) {
+  messageForm.addEventListener("submit", (e) => {
+    setTimeout(() => {
+      messageBody.value = "";    
+    }, 100);
+  });
+}
+
+
+
 import "channels"
 
 

@@ -7,6 +7,7 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
     Rails.logger.info "Attempting to create user with params: #{user_params.inspect}"
     if @user.save
+      session[:user_id] = @user.id
       redirect_to root_path, notice: "Account created successfully."
     else
       Rails.logger.error "User creation failed: #{@user.errors.full_messages.join(', ')}"
